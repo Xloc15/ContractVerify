@@ -71,7 +71,74 @@ python evaluation/run.py                              # đo kết luận, recall
 
 ---
 
-## 2. Công nghệ sử dụng
+## 2. Kiến trúc
+
+Backend là **modular monolith** (FastAPI): các module xử lý không gọi nhau, thứ tự chạy do `pipeline`
+điều phối. Chi tiết: [`docs/02_Kien_truc_ky_thuat.md`](docs/02_Kien_truc_ky_thuat.md).
+
+### 2.1. Triển khai
+
+```mermaid
+flowchart LR
+    U["Trình duyệt"] -- HTTPS --> W
+    subgraph Host["Máy chủ (Docker Compose · AWS Lightsail)"]
+        W["web<br/>Caddy: HTTPS, file tĩnh React,<br/>proxy /api"] --> B["backend<br/>FastAPI (1 worker)"]
+        B --> DB[("db<br/>Postgres 16<br/>lịch sử, tài khoản")]
+        B -.-> T[["Phiên tạm<br/>RAM + thư mục tạm, xoá sau 30 phút"]]
+    end
+    B -- "VISION_LLM / TEXT_LLM" --> AI["Gemini flash-lite<br/>(dự phòng: Fosta)"]
+    B -- OAuth --> G["Google OAuth"]
+```
+
+### 2.2. Luồng phân tích hợp đồng vay
+
+AI chỉ **đọc** và **phân loại**; mọi con số, lãi suất, ngưỡng luật và kiểm tra trích dẫn đều do code.
+
+```mermaid
+flowchart TD
+    UP["Tải ảnh / PDF"] --> I["0 · ingest<br/>chuẩn hoá ảnh, đọc lớp chữ PDF<br/><i>code</i>"]
+    I --> E["1 · extraction<br/>đọc trang + trích số liệu kèm dòng nguồn<br/><i>VISION_LLM + TEXT_LLM</i>"]
+    E --> C["2 · classify<br/>loại hợp đồng, bên cho vay, phạm vi luật<br/><i>code</i>"]
+    C -- "chạy nền song song" --> CA["4b · clause_analysis<br/>rà soát điều khoản bất lợi<br/><i>TEXT_LLM + kho luật (RAG)</i>"]
+    C --> CF["3 · confirm<br/>người dùng đối chiếu / sửa số liệu<br/><i>màn Kiểm tra</i>"]
+    CF --> R["4a · rule_engine<br/>dòng tiền, lãi suất thực, so ngưỡng luật<br/><i>code thuần</i>"]
+    R --> A["5 · aggregate<br/>gộp, kiểm chứng phát hiện, kết luận tổng<br/><i>code</i>"]
+    CA --> A
+    A --> X["6 · explain<br/>lời giải thích từ template<br/><i>code</i>"]
+    X --> G["7 · output_guard<br/>kiểm lần cuối con số, trích dẫn, cụm từ cấm<br/><i>code</i>"]
+    G --> RP["Màn Kết quả"]
+    RP --> CH["chat<br/>hỏi đáp theo hợp đồng<br/><i>TEXT_LLM + code kiểm số</i>"]
+    KB[("knowledge/<br/>kho luật, bẫy, quy tắc, template")] -.-> CA
+    KB -.-> R
+    KB -.-> X
+```
+
+Sửa số liệu ở màn Kiểm tra chỉ chạy lại từ `rule_engine` (toàn code, rất nhanh). Hợp đồng thuê nhà
+(`modules/rental`) dùng chung bước đọc trang, báo cáo, chat và lịch sử, với trường và quy tắc riêng.
+
+### 2.3. Phân lớp backend và quy tắc phụ thuộc
+
+Các mũi tên là chiều `import` được phép; `import-linter` (`backend/.importlinter`) chặn mọi chiều khác.
+
+```mermaid
+flowchart TD
+    API["api/<br/>route HTTP"] --> P["pipeline/<br/>điều phối, máy trạng thái phiên"]
+    P --> M["modules/<br/>ingest · extraction · classify · confirm · rule_engine<br/>clause_analysis · aggregate · explain · output_guard · chat · rental<br/><b>độc lập, không import lẫn nhau</b>"]
+    P --> PL["platform/<br/>llm · knowledge · storage · db · auth · observability"]
+    API --> PL
+    M --> PL
+    API --> CT["contracts/<br/>Pydantic model dữ liệu giữa các lớp"]
+    P --> CT
+    M --> CT
+    PL --> CT
+```
+
+Ràng buộc chính: `api` không gọi thẳng `modules`; `modules` không import `pipeline`, `api` hay
+`platform.storage`; `platform` chỉ phụ thuộc `contracts`.
+
+---
+
+## 3. Công nghệ sử dụng
 
 | Phần | Công nghệ |
 |---|---|
@@ -87,7 +154,7 @@ python evaluation/run.py                              # đo kết luận, recall
 
 ---
 
-## 3. Tài sản có sẵn
+## 4. Tài sản có sẵn
 
 | Tài sản | Nguồn | Dùng cho |
 |---|---|---|
@@ -101,7 +168,7 @@ Danh mục bẫy, quy tắc, template câu chữ trong `knowledge/` do nhóm t�
 
 ---
 
-## 4. Thư viện mã nguồn mở
+## 5. Thư viện mã nguồn mở
 
 **Backend (Python):** FastAPI (MIT), Uvicorn (BSD), Pydantic (MIT), python-multipart (Apache 2.0),
 PyYAML (MIT), Pillow (MIT-CMU), pillow-heif (BSD), opencv-python-headless (Apache 2.0),
@@ -119,7 +186,7 @@ Phát triển: TypeScript (Apache 2.0), Vite + @vitejs/plugin-react (MIT), Vites
 
 ---
 
-## 5. Công cụ AI đã dùng
+## 6. Công cụ AI đã dùng
 
 | Công cụ | Vai trò |
 |---|---|
@@ -131,7 +198,7 @@ Mọi kết luận về con số và căn cứ pháp lý được tính và ki�
 
 ---
 
-## 6. Cấu trúc thư mục
+## 7. Cấu trúc thư mục
 
 ```
 backend/      FastAPI: api/, contracts/, modules/, pipeline/, platform/; tests/ + 12 case mẫu có đáp án
