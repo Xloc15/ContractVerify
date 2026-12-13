@@ -6,7 +6,7 @@
     "verdict": "high_risk",
     "verdict_reason_code": "RATE_CRIMINAL_LEVEL",
     "headline": "Không nên ký: lãi thực khoảng 114,06%/năm, gấp 5,7 lần mức tối đa pháp luật cho phép.",
-    "disclaimer": "ConstractVerify là công cụ cảnh báo sớm, không thay thế luật sư hay cơ quan có thẩm quyền. Căn cứ pháp luật hiển thị là bản tóm tắt chưa được người có chuyên môn duyệt. Bạn nên hỏi tư vấn viên pháp lý trước khi ký.",
+    "disclaimer": "ContractVerify là công cụ cảnh báo sớm, không thay thế luật sư hay cơ quan có thẩm quyền. Căn cứ pháp luật hiển thị là bản tóm tắt chưa được người có chuyên môn duyệt. Bạn nên hỏi tư vấn viên pháp lý trước khi ký.",
     "branch_status": {
       "rule_engine": "ok",
       "clause_analysis": "ok"

@@ -4,5 +4,5 @@ import "./brand-logo.css";
 export const BRAND_LOGO_SRC = "/brand/logocvfy.jpg";
 
 export default function BrandLogo() {
-  return <img className="cvfy-logo" src={BRAND_LOGO_SRC} alt="ConstractVerify — CVfy" width={192} height={64} decoding="async" />;
+  return <img className="cvfy-logo" src={BRAND_LOGO_SRC} alt="ContractVerify — CVfy" width={192} height={64} decoding="async" />;
 }

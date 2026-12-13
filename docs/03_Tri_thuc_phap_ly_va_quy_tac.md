@@ -1,4 +1,4 @@
-# ConstractVerify — Tri thức pháp lý, quy tắc và danh mục bẫy
+# ContractVerify — Tri thức pháp lý, quy tắc và danh mục bẫy
 
 Toàn bộ tri thức là dữ liệu (YAML/JSON) trong `knowledge/`, nạp và kiểm chéo lúc khởi động: mọi
 `chunk_id` được tham chiếu phải tồn tại và đúng phạm vi; mọi mã có thể sinh ra phải có câu hiển thị.

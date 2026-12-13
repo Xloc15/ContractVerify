@@ -1,4 +1,4 @@
-# ConstractVerify — Đóng góp của thành viên
+# ContractVerify — Đóng góp của thành viên
 
 Nhóm 2 người, chia việc theo **ranh giới dữ liệu** thay vì frontend/backend; mỗi người làm cả
 backend lẫn giao diện của phần mình:

@@ -1,4 +1,4 @@
-# ConstractVerify (CVfy)
+# ContractVerify (CVfy)
 
 Trợ lý AI đọc và phân tích **hợp đồng vay** và **hợp đồng thuê nhà ở** trước khi ký. Người dùng tải ảnh
 hoặc PDF hợp đồng lên, hệ thống trích số liệu kèm câu trích nguyên văn, **tính lãi suất thực bằng code**
@@ -9,7 +9,7 @@ và dấu hiệu tín dụng đen, giải thích dễ hiểu và có **trợ lý
 - **Chủ đề:** Chống lừa đảo, Trợ lý AI 
 - **Tài liệu:** [`docs/`](docs/README.md) · Hướng dẫn sử dụng: [`docs/HUONG_DAN_SU_DUNG.md`](docs/HUONG_DAN_SU_DUNG.md)
 
-> ConstractVerify là công cụ cảnh báo sớm, không thay thế luật sư hay cơ quan có thẩm quyền.
+> ContractVerify là công cụ cảnh báo sớm, không thay thế luật sư hay cơ quan có thẩm quyền.
 
 ---
 
@@ -96,7 +96,7 @@ python evaluation/run.py                              # đo kết luận, recall
 | Bộ icon Lucide | `lucide-react` (ISC License) | Giao diện |
 | Ảnh minh hoạ trang chủ (`frontend/public/images/*.jpg`) và logo CVfy | Nhóm cung cấp | Giao diện |
 
-Hợp đồng mẫu trong `backend/tests/constract_test/` do nhóm tự soạn với thông tin giả, không dùng hợp đồng thật.
+Hợp đồng mẫu trong `backend/tests/contract_test/` do nhóm tự soạn với thông tin giả, không dùng hợp đồng thật.
 Danh mục bẫy, quy tắc, template câu chữ trong `knowledge/` do nhóm tự xây dựng.
 
 ---

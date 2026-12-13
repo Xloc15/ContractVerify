@@ -1,7 +1,7 @@
 [project]
-name = "constractverify-backend"
+name = "contractverify-backend"
 version = "0.1.0"
-description = "ConstractVerify backend (FastAPI, modular monolith)"
+description = "ContractVerify backend (FastAPI, modular monolith)"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115",

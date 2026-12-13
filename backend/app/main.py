@@ -76,7 +76,7 @@ def create_app(config: Settings = settings) -> FastAPI:
             app.state.db.close()
             del app.state.pipeline, app.state.intake_pipeline, app.state.settings, app.state.db
 
-    app = FastAPI(title="ConstractVerify", version="0.1.0", lifespan=lifespan)
+    app = FastAPI(title="ContractVerify", version="0.1.0", lifespan=lifespan)
     app.include_router(sessions_router)
     app.include_router(hung_router)
     app.include_router(report_router)
