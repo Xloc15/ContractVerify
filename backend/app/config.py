@@ -87,7 +87,7 @@ class Settings:
     record_replay: bool = field(default_factory=lambda: _bool("RECORD_REPLAY"))
     session_dir: Path = field(
         default_factory=lambda: Path(
-            _env("SESSION_DIR") or Path(tempfile.gettempdir()) / "constractverify-sessions"
+            _env("SESSION_DIR") or Path(tempfile.gettempdir()) / "contractverify-sessions"
         )
     )
 
@@ -95,7 +95,7 @@ class Settings:
     database_url: str = field(
         default_factory=lambda: (
             _env("DATABASE_URL")
-            or f"sqlite:///{(REPO_ROOT / 'data' / 'constractverify.db').as_posix()}"
+            or f"sqlite:///{(REPO_ROOT / 'data' / 'contractverify.db').as_posix()}"
         )
     )
     """SQLite khi dev (file trong data/, đã gitignore); Postgres khi chạy thật:

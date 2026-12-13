@@ -1,4 +1,4 @@
-# ConstractVerify (CVfy) — Tổng quan sản phẩm
+# ContractVerify (CVfy) — Tổng quan sản phẩm
 
 > Trợ lý AI đọc và phân tích **hợp đồng vay** và **hợp đồng thuê nhà ở** trước khi ký.
 > Chủ đề dự thi: **Chống lừa đảo** (chính), **Trợ lý AI** (phụ).
@@ -101,7 +101,7 @@ Người dùng tải ảnh hoặc PDF hợp đồng lên web, đi qua 3 bước 
 
 - Kho luật đã trỏ nguồn chính thức nhưng **chưa được người có chuyên môn luật duyệt**; vì vậy các
   quy tắc giữ `verified: false`, mức cảnh báo được giới hạn và báo cáo ghi rõ điều này.
-- ConstractVerify là **công cụ cảnh báo sớm**, không thay thế luật sư hay cơ quan có thẩm quyền.
+- ContractVerify là **công cụ cảnh báo sớm**, không thay thế luật sư hay cơ quan có thẩm quyền.
 
 ## 7. Hướng phát triển
 

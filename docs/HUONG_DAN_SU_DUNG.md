@@ -1,4 +1,4 @@
-# ConstractVerify (CVfy) — Hướng dẫn sử dụng
+# ContractVerify (CVfy) — Hướng dẫn sử dụng
 
 **Trợ lý AI đọc hợp đồng vay và hợp đồng thuê nhà trước khi ký:** tính lãi suất thực (kể cả phí trá
 hình, khấu trừ trước), chỉ ra điều khoản bất lợi, dấu hiệu tín dụng đen, kèm căn cứ luật.
@@ -7,7 +7,7 @@ hình, khấu trừ trước), chỉ ra điều khoản bất lợi, dấu hiệ
 |---|---|
 | **Link sản phẩm** | **https://constractverify.online** (dùng trên trình duyệt máy tính: Chrome, Edge) |
 | **Tài khoản** | **Không cần đăng nhập** để phân tích và hỏi trợ lý. Đăng nhập Google (bất kỳ tài khoản nào) chỉ cần để lưu lịch sử |
-| **Hợp đồng để thử** | Ảnh/PDF hợp đồng vay hoặc thuê nhà tiếng Việt; mẫu có sẵn trong mã nguồn: `backend/tests/constract_test/` |
+| **Hợp đồng để thử** | Ảnh/PDF hợp đồng vay hoặc thuê nhà tiếng Việt; mẫu có sẵn trong mã nguồn: `backend/tests/contract_test/` |
 
 ## Các bước
 
@@ -32,4 +32,4 @@ hình, khấu trừ trước), chỉ ra điều khoản bất lợi, dấu hiệ
 
 - Nếu dịch vụ AI quá tải, hệ thống tự thử lại và chuyển dự phòng; việc đọc có thể mất vài phút.
 - Hợp đồng của ngân hàng / công ty tài chính nằm ngoài phạm vi (luật chuyên ngành), hệ thống báo ❓.
-- ConstractVerify là **công cụ cảnh báo sớm**, không thay thế luật sư hay cơ quan có thẩm quyền.
+- ContractVerify là **công cụ cảnh báo sớm**, không thay thế luật sư hay cơ quan có thẩm quyền.

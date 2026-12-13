@@ -90,7 +90,7 @@ def main():
                         (self.folder / "vision.json").read_text(encoding="utf-8")
                     )
 
-            with tempfile.TemporaryDirectory(prefix="constractverify-evaluation-") as temporary:
+            with tempfile.TemporaryDirectory(prefix="contractverify-evaluation-") as temporary:
                 uploads = []
                 for i, image in enumerate(sorted((folder / "images").iterdir())):
                     target = Path(temporary) / f"{i}{image.suffix}"

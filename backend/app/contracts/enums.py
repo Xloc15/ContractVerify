@@ -1,7 +1,7 @@
 """Toàn bộ enum dùng giữa các module (Data_Contracts §1).
 
 Giá trị enum là `snake_case` tiếng Anh, trùng với JSON. Thêm hoặc đổi giá trị phải qua PR
-có người kia duyệt, và sửa cùng lúc `ConstractVerify_Data_Contracts.md` §1.
+có người kia duyệt, và sửa cùng lúc `ContractVerify_Data_Contracts.md` §1.
 """
 
 from enum import StrEnum

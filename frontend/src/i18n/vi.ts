@@ -1,11 +1,11 @@
 // Câu chữ tiếng Việt. Nhóm khóa: upload.*, confirm.* (Hưng) · report.*, common.*, home.*, dashboard.*, privacy.* (Lộc), Phan_cong.md §4
 export const vi = {
   common: {
-    brand: "ConstractVerify",
+    brand: "ContractVerify",
     steps: ["Tải lên", "Kiểm tra số liệu", "Kết quả"],
     stepsLabel: "Các bước",
     skip: "Bỏ qua tới nội dung chính",
-    disclaimer: "ConstractVerify hỗ trợ cảnh báo sớm, không thay thế tư vấn pháp lý hoặc quyết định của cơ quan có thẩm quyền.",
+    disclaimer: "ContractVerify hỗ trợ cảnh báo sớm, không thay thế tư vấn pháp lý hoặc quyết định của cơ quan có thẩm quyền.",
   },
   home: {
     eyebrow: "Trợ lý AI kiểm tra hợp đồng trước khi ký",
@@ -40,7 +40,7 @@ export const vi = {
     ],
     flow: (min: number) => [
       { title: "Trình duyệt của bạn", note: "Bạn chọn tệp và xác nhận số liệu" },
-      { title: "Máy chủ ConstractVerify", note: `Tự xóa sau ${min} phút` },
+      { title: "Máy chủ ContractVerify", note: `Tự xóa sau ${min} phút` },
       { title: "Dịch vụ AI đọc ảnh", note: "Chỉ dùng để đọc nội dung hợp đồng" },
     ],
     finalTitle: "Kiểm tra hợp đồng trước khi đặt bút ký",

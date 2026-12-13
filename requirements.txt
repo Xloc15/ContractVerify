@@ -1,4 +1,4 @@
-# Thư viện Python cho backend ConstractVerify (Python >= 3.12)
+# Thư viện Python cho backend ContractVerify (Python >= 3.12)
 # Cài:  pip install -r requirements.txt
 # Giữ đồng bộ với backend/pyproject.toml (nguồn chính khi dùng uv).
 
